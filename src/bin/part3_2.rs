@@ -1,10 +1,9 @@
-use std::{collections::HashSet, fs::read_to_string};
+use aoc2026::read_input_file;
+use std::collections::HashSet;
 
 fn main() {
-    let input = read_to_string("input/part3.txt").unwrap();
-
     let mut pins = HashSet::new();
-    for (y, line) in input.lines().enumerate() {
+    for (y, line) in read_input_file().lines().enumerate() {
         for (x, c) in line.chars().enumerate() {
             if c == '#' {
                 pins.insert((x as i32, y as i32));

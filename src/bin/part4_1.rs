@@ -1,4 +1,4 @@
-use std::fs::read_to_string;
+use aoc2026::read_input_file;
 
 fn get_min_length(s: &[u8]) -> usize {
     'counter: for n in 1..s.len() {
@@ -25,9 +25,7 @@ fn get_min_length(s: &[u8]) -> usize {
 }
 
 fn main() {
-    let input = read_to_string("input/part4.txt").unwrap();
-
-    let result: usize = input
+    let result: usize = read_input_file()
         .lines()
         .map(|line| get_min_length(line.as_bytes()))
         .sum();

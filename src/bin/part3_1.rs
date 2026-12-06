@@ -1,8 +1,7 @@
-use std::fs::read_to_string;
+use aoc2026::read_input_file;
 
 fn main() {
-    let input = read_to_string("input/part3.txt").unwrap();
-    let grid: Vec<_> = input
+    let grid: Vec<_> = read_input_file()
         .lines()
         .map(|line| line.chars().map(|c| c == '#').collect::<Vec<_>>())
         .collect();

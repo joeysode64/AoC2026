@@ -1,9 +1,8 @@
+use aoc2026::read_input_file;
 use itertools::Itertools;
-use std::fs::read_to_string;
 
 fn main() {
-    let input = read_to_string("input/part1.txt").unwrap();
-
+    let input = read_input_file();
     let result = input
         .lines()
         .map(|line| line.parse::<i32>().unwrap())

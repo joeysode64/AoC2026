@@ -1,6 +1,6 @@
-use std::{collections::HashSet, fs::read_to_string, iter::repeat_n};
-
+use aoc2026::read_input_file;
 use itertools::Itertools;
+use std::{collections::HashSet, iter::repeat_n};
 
 fn get_ascii_num(n: u8) -> u64 {
     if !(b'0'..=b'9').contains(&n) {
@@ -31,8 +31,7 @@ fn apply_op(n: u64, op: &[u8]) -> u64 {
 }
 
 fn main() {
-    let input = read_to_string("input/part5.txt").unwrap();
-
+    let input = read_input_file();
     let ops: Vec<_> = input.split_whitespace().collect();
     let result = (1..=3)
         .flat_map(|k| repeat_n(ops.iter().copied(), k).multi_cartesian_product())
